@@ -224,8 +224,8 @@
                     <li><a href="{{ route('shop') }}">Shop</a></li>
                     <li><a href="{{ route('about') }}">About Us</a></li>
                     <li><a href="{{ route('contact') }}">Contact</a></li>
-                    <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="{{route('policy')}}">Privacy Policy</a></li>
+                    <li><a href="{{route('terms')}}">Terms & Conditions</a></li>
                 </ul>
             </div>
             <div class="footer-section">
@@ -248,7 +248,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2025 GlobalFood Market. All rights reserved. Designed with ❤️ for food lovers</p>
+            <p>&copy; 2025 AfriExpress Market. All rights reserved. Designed with ❤️ for food lovers</p>
         </div>
     </footer>
 

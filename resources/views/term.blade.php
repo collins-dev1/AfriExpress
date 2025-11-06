@@ -5,36 +5,67 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Terms & Conditions - GlobalFood Market</title>
     <link rel="stylesheet" href="{{asset('AfriExpress/css/terms.css')}}">
+    <link rel="stylesheet" href="{{asset('AfriExpress/css/style.css')}}">
+    <link rel="icon" href="{{ asset('AfriExpress/img/afrilogo.png') }}" type="image/png">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet" />
 </head>
 <body>
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-content">
+            <div class="loader-logo">
+                <img src="{{asset('AfriExpress/img/afrilogo.png')}}" alt="">
+            </div>
+            <div class="loader-text">Terms and Conditions...</div>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+        </div>
+    </div>
     <!-- Particle Background -->
     <div class="particle-container" id="particles"></div>
 
     <!-- Header -->
     <header id="header">
         <nav>
-            <a href="index.html" class="logo">
-                <span class="logo-icon">🌍</span>
-                GlobalFood
+            <a href="{{url('/')}}" class="logo">
+                <img src="{{asset('AfriExpress/img/afrilogo.png')}}" alt="">
             </a>
             <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
             <ul class="nav-links" id="navLinks">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="shop.html">Shop</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="contact.html">Contact</a></li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle">
-                        More <span class="dropdown-arrow">▼</span>
-                    </a>
-                    <ul class="dropdown-menu">
-                        <li><a href="terms.html">Terms & Conditions</a></li>
-                        <li><a href="privacy.html">Privacy Policy</a></li>
-                        <li><a href="faq.html">FAQ</a></li>
-                    </ul>
-                </li>
-                <li class="cart-icon" onclick="window.location.href='cart.html'">
-                    🛒
+                <li><a href="{{url('/')}}">Home</a></li>
+                <li><a href="{{route('shop')}}">Shop</a></li>
+                <li><a href="{{route('about')}}">About</a></li>
+                <li><a href="{{route('contact')}}">Contact</a></li>
+                @auth
+                    <li class="dropdown">
+                        <a href="" class="dropdown-toggle">
+                            Hello {{ auth()->user()->name }} <span class="dropdown-arrow">▼</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="terms.html">Profile</a></li>
+                            <li><a href="privacy.html">Setting</a></li>
+
+                            <li>
+                                <a href="{{route('logout')}}"
+                                    onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
+                                    class="block px-4 py-2 hover:bg-gray-200">
+                                    Logout
+                                </a>
+
+                                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="hidden">
+                                    @csrf
+                                </form>
+                            </li>
+
+                        </ul>
+                    </li>
+                @else
+                    <!-- When NOT logged in -->
+                    <li><a href="{{ route('login') }}">Login</a></li>
+                @endauth
+                <li class="cart-icon" onclick="window.location.href='{{ route('cart') }}'">
+                    <i class="ri-shopping-cart-2-fill"></i>
                     <span class="cart-count" id="cartCount">0</span>
                 </li>
             </ul>
@@ -51,17 +82,17 @@
     <section class="content-section">
         <div class="content-card">
             <h2>1. Introduction</h2>
-            <p>Welcome to GlobalFood Market. These Terms and Conditions ("Terms") govern your use of our website and services. By accessing or using GlobalFood Market, you agree to be bound by these Terms. If you do not agree with any part of these Terms, please do not use our services.</p>
+            <p>Welcome to AfriExpress Market. These Terms and Conditions ("Terms") govern your use of our website and services. By accessing or using AfriExpress Market, you agree to be bound by these Terms. If you do not agree with any part of these Terms, please do not use our services.</p>
 
             <h3>1.1 Who We Are</h3>
-            <p>GlobalFood Market is an online food marketplace connecting customers with fresh, quality food products from around the world. We are committed to providing exceptional service and ensuring customer satisfaction.</p>
+            <p>AfriExpress Market is an online food marketplace connecting customers with fresh, quality food products from around the world. We are committed to providing exceptional service and ensuring customer satisfaction.</p>
         </div>
 
         <div class="content-card">
             <h2>2. Use of Our Services</h2>
 
             <h3>2.1 Eligibility</h3>
-            <p>You must be at least 18 years old to use our services. By using GlobalFood Market, you represent and warrant that you meet this age requirement.</p>
+            <p>You must be at least 18 years old to use our services. By using AfriExpress Market, you represent and warrant that you meet this age requirement.</p>
 
             <h3>2.2 Account Registration</h3>
             <p>To place orders, you must create an account. You agree to:</p>
@@ -158,7 +189,7 @@
 
         <div class="content-card">
             <h2>6. Intellectual Property</h2>
-            <p>All content on GlobalFood Market, including text, graphics, logos, images, and software, is the property of GlobalFood Market or its content suppliers and is protected by intellectual property laws.</p>
+            <p>All content on AfriExpress Market, including text, graphics, logos, images, and software, is the property of AfriExpress Market or its content suppliers and is protected by intellectual property laws.</p>
 
             <p>You may not:</p>
             <ul>
@@ -172,7 +203,7 @@
             <h2>7. Limitation of Liability</h2>
             <p>To the maximum extent permitted by law:</p>
             <ul>
-                <li>GlobalFood Market is not liable for any indirect, incidental, or consequential damages</li>
+                <li>AfriExpress Market is not liable for any indirect, incidental, or consequential damages</li>
                 <li>Our total liability shall not exceed the amount you paid for the product</li>
                 <li>We are not responsible for delays or failures due to circumstances beyond our control</li>
             </ul>
@@ -180,7 +211,7 @@
 
         <div class="content-card">
             <h2>8. Privacy and Data Protection</h2>
-            <p>Your privacy is important to us. Please review our <a href="privacy.html" style="color: var(--primary);">Privacy Policy</a> to understand how we collect, use, and protect your personal information.</p>
+            <p>Your privacy is important to us. Please review our <a href="{{route('policy')}}" style="color: var(--primary);">Privacy Policy</a> to understand how we collect, use, and protect your personal information.</p>
         </div>
 
         <div class="content-card">
@@ -210,36 +241,47 @@
     <footer>
         <div class="footer-content">
             <div class="footer-section">
-                <h3>About GlobalFood</h3>
-                <p>Your trusted partner for fresh food delivery worldwide.</p>
+                <h3>About AfriExpress</h3>
+                <p>Your trusted partner for fresh food delivery worldwide. We connect farmers and producers with
+                    customers globally, ensuring quality and freshness in every delivery.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link">📘</a>
+                    <a href="#" class="social-link">📷</a>
+                    <a href="#" class="social-link">🐦</a>
+                    <a href="#" class="social-link">📺</a>
+                </div>
             </div>
             <div class="footer-section">
                 <h3>Quick Links</h3>
                 <ul>
-                    <li><a href="shop.html">Shop</a></li>
-                    <li><a href="about.html">About Us</a></li>
-                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="{{ route('shop') }}">Shop</a></li>
+                    <li><a href="{{ route('about') }}">About Us</a></li>
+                    <li><a href="{{ route('contact') }}">Contact</a></li>
+                    <li><a href="{{route('policy')}}">Privacy Policy</a></li>
+                    <li><a href="{{route('terms')}}">Terms & Conditions</a></li>
                 </ul>
             </div>
             <div class="footer-section">
-                <h3>Legal</h3>
+                <h3>Categories</h3>
                 <ul>
-                    <li><a href="terms.html">Terms & Conditions</a></li>
-                    <li><a href="privacy.html">Privacy Policy</a></li>
-                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="{{ route('shop') }}?category=fruits">Fruits</a></li>
+                    <li><a href="{{ route('shop') }}?category=vegetables">Vegetables</a></li>
+                    <li><a href="{{ route('shop') }}?category=dairy">Dairy</a></li>
+                    <li><a href="{{ route('shop') }}?category=grains">Grains</a></li>
                 </ul>
             </div>
             <div class="footer-section">
-                <h3>Contact</h3>
+                <h3>Contact Info</h3>
                 <ul>
                     <li>📧 info@globalfood.com</li>
                     <li>📱 +1 (234) 567-8900</li>
                     <li>📍 123 Food Street, Global City</li>
+                    <li>🕐 Mon-Fri: 8AM - 8PM</li>
                 </ul>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2025 GlobalFood Market. All rights reserved.</p>
+            <p>&copy; 2025 AfriExpress Market. All rights reserved. Designed with ❤️ for food lovers</p>
         </div>
     </footer>
 
@@ -283,6 +325,14 @@
         window.addEventListener('DOMContentLoaded', () => {
             createParticles();
             updateCartCount();
+        });
+
+        // Preloader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('preloader').classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }, 2000);
         });
     </script>
 </body>

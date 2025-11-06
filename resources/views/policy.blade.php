@@ -1,38 +1,71 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - GlobalFood Market</title>
-    <link rel="stylesheet" href="{{asset('AfriExpress/css/policy.css')}}">
+    <title>Privacy Policy - AfriExpress Market</title>
+    <link rel="stylesheet" href="{{ asset('AfriExpress/css/policy.css') }}">
+    <link rel="stylesheet" href="{{ asset('AfriExpress/css/style.css') }}">
+    <link rel="icon" href="{{ asset('AfriExpress/img/afrilogo.png') }}" type="image/png">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet" />
 </head>
+
 <body>
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-content">
+            <div class="loader-logo">
+                <img src="{{asset('AfriExpress/img/afrilogo.png')}}" alt="">
+            </div>
+            <div class="loader-text">Loading Privacy Policy...</div>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+        </div>
+    </div>
     <div class="particle-container" id="particles"></div>
 
     <header id="header">
         <nav>
-            <a href="index.html" class="logo">
-                <span class="logo-icon">🌍</span>
-                GlobalFood
+            <a href="{{ url('/') }}" class="logo">
+                <img src="{{ asset('AfriExpress/img/afrilogo.png') }}" alt="">
             </a>
             <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
             <ul class="nav-links" id="navLinks">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="shop.html">Shop</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="contact.html">Contact</a></li>
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle">
-                        More <span class="dropdown-arrow">▼</span>
-                    </a>
-                    <ul class="dropdown-menu">
-                        <li><a href="terms.html">Terms & Conditions</a></li>
-                        <li><a href="privacy.html">Privacy Policy</a></li>
-                        <li><a href="faq.html">FAQ</a></li>
-                    </ul>
-                </li>
-                <li class="cart-icon" onclick="window.location.href='cart.html'">
-                    🛒
+                <li><a href="{{ url('/') }}">Home</a></li>
+                <li><a href="{{ route('shop') }}">Shop</a></li>
+                <li><a href="{{ route('about') }}">About</a></li>
+                <li><a href="{{ route('contact') }}">Contact</a></li>
+                @auth
+                    <li class="dropdown">
+                        <a href="" class="dropdown-toggle">
+                            Hello {{ auth()->user()->name }} <span class="dropdown-arrow">▼</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="terms.html">Profile</a></li>
+                            <li><a href="privacy.html">Setting</a></li>
+
+                            <li>
+                                <a href="{{ route('logout') }}"
+                                    onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
+                                    class="block px-4 py-2 hover:bg-gray-200">
+                                    Logout
+                                </a>
+
+                                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="hidden">
+                                    @csrf
+                                </form>
+                            </li>
+
+                        </ul>
+                    </li>
+                @else
+                    <!-- When NOT logged in -->
+                    <li><a href="{{ route('login') }}">Login</a></li>
+                @endauth
+                <li class="cart-icon" onclick="window.location.href='{{ route('cart') }}'">
+                    <i class="ri-shopping-cart-2-fill"></i>
                     <span class="cart-count" id="cartCount">0</span>
                 </li>
             </ul>
@@ -47,10 +80,13 @@
     <section class="content-section">
         <div class="content-card">
             <h2>1. Introduction</h2>
-            <p>GlobalFood Market ("we," "us," or "our") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your personal information when you use our website and services.</p>
+            <p>AfriExpress Market ("we," "us," or "our") is committed to protecting your privacy. This Privacy Policy
+                explains how we collect, use, disclose, and safeguard your personal information when you use our website
+                and services.</p>
 
             <div class="highlight-box">
-                <strong>Key Point:</strong> By using GlobalFood Market, you consent to the data practices described in this policy.
+                <strong>Key Point:</strong> By using AfriExpress Market, you consent to the data practices described in
+                this policy.
             </div>
         </div>
 
@@ -62,7 +98,8 @@
             <ul>
                 <li><strong>Account Information:</strong> Name, email address, phone number, password</li>
                 <li><strong>Shipping Information:</strong> Delivery address, city, state, postal code, country</li>
-                <li><strong>Payment Information:</strong> Credit card details, billing address (processed securely through payment providers)</li>
+                <li><strong>Payment Information:</strong> Credit card details, billing address (processed securely
+                    through payment providers)</li>
                 <li><strong>Order Information:</strong> Purchase history, product preferences</li>
                 <li><strong>Communication:</strong> Messages, reviews, feedback you send us</li>
             </ul>
@@ -159,7 +196,8 @@
             </ul>
 
             <h3>5.3 Managing Cookies</h3>
-            <p>You can control cookies through your browser settings. Note that disabling cookies may affect website functionality.</p>
+            <p>You can control cookies through your browser settings. Note that disabling cookies may affect website
+                functionality.</p>
         </div>
 
         <div class="content-card">
@@ -175,7 +213,8 @@
             </ul>
 
             <div class="highlight-box">
-                <strong>Important:</strong> No method of transmission over the internet is 100% secure. While we strive to protect your information, we cannot guarantee absolute security.
+                <strong>Important:</strong> No method of transmission over the internet is 100% secure. While we strive
+                to protect your information, we cannot guarantee absolute security.
             </div>
         </div>
 
@@ -192,13 +231,15 @@
             <p>You can request deletion of your account and personal data (subject to legal retention requirements).</p>
 
             <h3>7.4 Marketing Opt-Out</h3>
-            <p>You can unsubscribe from marketing emails using the link in any email or through your account settings.</p>
+            <p>You can unsubscribe from marketing emails using the link in any email or through your account settings.
+            </p>
 
             <h3>7.5 Do Not Track</h3>
             <p>We honor Do Not Track signals from your browser.</p>
 
             <h3>7.6 How to Exercise Your Rights</h3>
-            <p>Contact us at <a href="mailto:privacy@globalfood.com" style="color: var(--primary);">privacy@globalfood.com</a> to exercise any of these rights.</p>
+            <p>Contact us at <a href="mailto:privacy@globalfood.com"
+                    style="color: var(--primary);">privacy@globalfood.com</a> to exercise any of these rights.</p>
         </div>
 
         <div class="content-card">
@@ -224,19 +265,23 @@
         <div class="content-card">
             <h2>9. Children's Privacy</h2>
 
-            <p>Our services are not intended for children under 18. We do not knowingly collect information from children. If you believe we have collected information from a child, please contact us immediately.</p>
+            <p>Our services are not intended for children under 18. We do not knowingly collect information from
+                children. If you believe we have collected information from a child, please contact us immediately.</p>
         </div>
 
         <div class="content-card">
             <h2>10. International Data Transfers</h2>
 
-            <p>Your information may be transferred to and stored in countries outside your country of residence. We ensure appropriate safeguards are in place to protect your data in accordance with this Privacy Policy.</p>
+            <p>Your information may be transferred to and stored in countries outside your country of residence. We
+                ensure appropriate safeguards are in place to protect your data in accordance with this Privacy Policy.
+            </p>
         </div>
 
         <div class="content-card">
             <h2>11. Third-Party Links</h2>
 
-            <p>Our website may contain links to third-party sites. We are not responsible for the privacy practices of these sites. We encourage you to read their privacy policies.</p>
+            <p>Our website may contain links to third-party sites. We are not responsible for the privacy practices of
+                these sites. We encourage you to read their privacy policies.</p>
         </div>
 
         <div class="content-card">
@@ -255,52 +300,67 @@
 
             <p>If you have questions or concerns about this Privacy Policy, please contact us:</p>
             <ul>
-                <li>📧 <strong>Email:</strong> <a href="mailto:privacy@globalfood.com" style="color: var(--primary);">privacy@globalfood.com</a></li>
+                <li>📧 <strong>Email:</strong> <a href="mailto:privacy@globalfood.com"
+                        style="color: var(--primary);">privacy@globalfood.com</a></li>
                 <li>📱 <strong>Phone:</strong> +1 (234) 567-8900</li>
-                <li>📍 <strong>Address:</strong> Data Protection Officer, GlobalFood Market, 123 Food Street, Global City</li>
+                <li>📍 <strong>Address:</strong> Data Protection Officer, GlobalFood Market, 123 Food Street, Global
+                    City</li>
             </ul>
 
             <div class="highlight-box">
-                <strong>Data Protection Officer:</strong> For EU residents, you can contact our Data Protection Officer at dpo@globalfood.com
+                <strong>Data Protection Officer:</strong> For EU residents, you can contact our Data Protection Officer
+                at dpo@globalfood.com
             </div>
         </div>
 
         <p class="last-updated">Last Updated: January 2025</p>
     </section>
 
+    <!-- Footer -->
     <footer>
         <div class="footer-content">
             <div class="footer-section">
-                <h3>About GlobalFood</h3>
-                <p>Your trusted partner for fresh food delivery worldwide.</p>
+                <h3>About AfriExpress</h3>
+                <p>Your trusted partner for fresh food delivery worldwide. We connect farmers and producers with
+                    customers globally, ensuring quality and freshness in every delivery.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link">📘</a>
+                    <a href="#" class="social-link">📷</a>
+                    <a href="#" class="social-link">🐦</a>
+                    <a href="#" class="social-link">📺</a>
+                </div>
             </div>
             <div class="footer-section">
                 <h3>Quick Links</h3>
                 <ul>
-                    <li><a href="shop.html">Shop</a></li>
-                    <li><a href="about.html">About Us</a></li>
-                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="{{ route('shop') }}">Shop</a></li>
+                    <li><a href="{{ route('about') }}">About Us</a></li>
+                    <li><a href="{{ route('contact') }}">Contact</a></li>
+                    <li><a href="{{ route('policy') }}">Privacy Policy</a></li>
+                    <li><a href="{{ route('terms') }}">Terms & Conditions</a></li>
                 </ul>
             </div>
             <div class="footer-section">
-                <h3>Legal</h3>
+                <h3>Categories</h3>
                 <ul>
-                    <li><a href="terms.html">Terms & Conditions</a></li>
-                    <li><a href="privacy.html">Privacy Policy</a></li>
-                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="{{ route('shop') }}?category=fruits">Fruits</a></li>
+                    <li><a href="{{ route('shop') }}?category=vegetables">Vegetables</a></li>
+                    <li><a href="{{ route('shop') }}?category=dairy">Dairy</a></li>
+                    <li><a href="{{ route('shop') }}?category=grains">Grains</a></li>
                 </ul>
             </div>
             <div class="footer-section">
-                <h3>Contact</h3>
+                <h3>Contact Info</h3>
                 <ul>
                     <li>📧 info@globalfood.com</li>
                     <li>📱 +1 (234) 567-8900</li>
                     <li>📍 123 Food Street, Global City</li>
+                    <li>🕐 Mon-Fri: 8AM - 8PM</li>
                 </ul>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2025 GlobalFood Market. All rights reserved.</p>
+            <p>&copy; 2025 AfriExpress Market. All rights reserved. Designed with ❤️ for food lovers</p>
         </div>
     </footer>
 
@@ -340,6 +400,15 @@
             createParticles();
             updateCartCount();
         });
+
+        // Preloader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('preloader').classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }, 2000);
+        });
     </script>
 </body>
+
 </html>

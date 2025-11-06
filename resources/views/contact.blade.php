@@ -286,7 +286,8 @@
         <div class="footer-content">
             <div class="footer-section">
                 <h3>About AfriExpress</h3>
-                <p>Your trusted partner for fresh food delivery worldwide. We connect farmers and producers with customers globally, ensuring quality and freshness in every delivery.</p>
+                <p>Your trusted partner for fresh food delivery worldwide. We connect farmers and producers with
+                    customers globally, ensuring quality and freshness in every delivery.</p>
                 <div class="social-links">
                     <a href="#" class="social-link">📘</a>
                     <a href="#" class="social-link">📷</a>
@@ -297,20 +298,20 @@
             <div class="footer-section">
                 <h3>Quick Links</h3>
                 <ul>
-                    <li><a href="{{route('shop')}}">Shop</a></li>
-                    <li><a href="{{route('about')}}">About Us</a></li>
-                    <li><a href="{{route('contact')}}">Contact</a></li>
-                    <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="{{ route('shop') }}">Shop</a></li>
+                    <li><a href="{{ route('about') }}">About Us</a></li>
+                    <li><a href="{{ route('contact') }}">Contact</a></li>
+                    <li><a href="{{route('policy')}}">Privacy Policy</a></li>
+                    <li><a href="{{route('terms')}}">Terms & Conditions</a></li>
                 </ul>
             </div>
             <div class="footer-section">
                 <h3>Categories</h3>
                 <ul>
-                    <li><a href="{{route('shop')}}?category=fruits">Fruits</a></li>
-                    <li><a href="{{route('shop')}}?category=vegetables">Vegetables</a></li>
-                    <li><a href="{{route('shop')}}?category=dairy">Dairy</a></li>
-                    <li><a href="{{route('shop')}}?category=grains">Grains</a></li>
+                    <li><a href="{{ route('shop') }}?category=fruits">Fruits</a></li>
+                    <li><a href="{{ route('shop') }}?category=vegetables">Vegetables</a></li>
+                    <li><a href="{{ route('shop') }}?category=dairy">Dairy</a></li>
+                    <li><a href="{{ route('shop') }}?category=grains">Grains</a></li>
                 </ul>
             </div>
             <div class="footer-section">
