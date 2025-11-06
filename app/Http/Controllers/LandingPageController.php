@@ -25,4 +25,14 @@ class LandingPageController extends Controller
     public function cart(){
         return view('cart');
     }
+
+    // Terms and Conditions Page
+    public function terms(){
+        return view('term');
+    }
+
+    // Privacy Policy Page
+    public function policy(){
+        return view('policy');
+    }
 }

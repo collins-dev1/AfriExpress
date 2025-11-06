@@ -39,29 +39,28 @@
                 <li><a href="{{ route('about') }}">About</a></li>
                 <li><a href="{{ route('contact') }}">Contact</a></li>
                 @auth
-                    <!-- When logged in -->
-                    <div class="relative inline-block">
-                        <button class="font-semibold focus:outline-none">
-                            {{ auth()->user()->name }}
-                            <svg class="inline w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                            </svg>
-                        </button>
+                    <li class="dropdown">
+                        <a href="" class="dropdown-toggle">
+                            Hello {{ auth()->user()->name }} <span class="dropdown-arrow">▼</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="terms.html">Profile</a></li>
+                            <li><a href="privacy.html">Setting</a></li>
 
-                        <div class="absolute right-0 mt-2 w-48 bg-white text-black rounded shadow-lg">
-                            <a href="#" class="block px-4 py-2 hover:bg-gray-200">Profile</a>
+                            <li>
+                                <a href="{{route('logout')}}"
+                                    onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
+                                    class="block px-4 py-2 hover:bg-gray-200">
+                                    Logout
+                                </a>
 
-                            @if (auth()->user()->userType === 'admin')
-                                <a href="{{ route('admin.dashboard') }}" class="block px-4 py-2 hover:bg-gray-200">Admin
-                                    Dashboard</a>
-                            @endif
+                                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="hidden">
+                                    @csrf
+                                </form>
+                            </li>
 
-                            <form method="POST" action="{{ route('logout') }}">
-                                @csrf
-                                <button type="submit" class="w-full text-left px-4 py-2 hover:bg-gray-200">Logout</button>
-                            </form>
-                        </div>
-                    </div>
+                        </ul>
+                    </li>
                 @else
                     <!-- When NOT logged in -->
                     <li><a href="{{ route('login') }}">Login</a></li>
@@ -891,6 +890,7 @@
             checkURLParams();
         });
     </script>
+    <script src="{{ asset('AfriExpress/js/dropdown.js') }}"></script>
 </body>
 
 </html>

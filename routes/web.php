@@ -21,6 +21,8 @@ Route::get('/shop', [LandingPageController::class, 'shop'])->name('shop');
 Route::get('/about', [LandingPageController::class, 'about'])->name('about');
 Route::get('/contact', [LandingPageController::class, 'contact'])->name('contact');
 Route::get('/cart', [LandingPageController::class, 'cart'])->name('cart');
+Route::get('/terms', [LandingPageController::class, 'terms'])->name('terms');
+Route::get('/policy', [LandingPageController::class, 'policy'])->name('policy');
 
 // Admin-only routes
 Route::middleware([AdminMiddleware::class])->group(function () {

@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AfriExpress Market - Fresh Food Delivered Worldwide</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    {{-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous"> --}}
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet" />
     <link rel="icon" href="{{asset('AfriExpress/img/afrilogo.png')}}" type="image/png">
    <link rel="stylesheet" href="{{asset('AfriExpress/css/style.css')}}">
@@ -35,8 +35,7 @@
             <a href="{{url('/')}}" class="logo">
                 <img src="{{asset('AfriExpress/img/afrilogo.png')}}" alt="">
             </a>
-            <button class="mobile-menu-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample"
-                aria-controls="offcanvasExample">
+            <button class="mobile-menu-btn" onclick="toggleMenu()">
                 ☰
             </button>
             <ul class="nav-links" id="navLinks">
@@ -44,7 +43,33 @@
                 <li><a href="{{route('shop')}}">Shop</a></li>
                 <li><a href="{{route('about')}}">About</a></li>
                 <li><a href="{{route('contact')}}">Contact</a></li>
-                <li><a href="{{route('login')}}">Login</a></li>
+                @auth
+                    <li class="dropdown">
+                        <a href="" class="dropdown-toggle">
+                            Hello {{ auth()->user()->name }} <span class="dropdown-arrow">▼</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="terms.html">Profile</a></li>
+                            <li><a href="privacy.html">Setting</a></li>
+
+                            <li>
+                                <a href="{{route('logout')}}"
+                                    onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
+                                    class="block px-4 py-2 hover:bg-gray-200">
+                                    Logout
+                                </a>
+
+                                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="hidden">
+                                    @csrf
+                                </form>
+                            </li>
+
+                        </ul>
+                    </li>
+                @else
+                    <!-- When NOT logged in -->
+                    <li><a href="{{ route('login') }}">Login</a></li>
+                @endauth
                 <li class="cart-icon" onclick="window.location.href='{{route('cart')}}'">
                     <i class="ri-shopping-cart-2-fill"></i>
                     <span class="cart-count" id="cartCount">0</span>
@@ -53,7 +78,7 @@
 
         </nav>
     </header>
-    <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel"
+    {{-- <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel"
         style="height: 100%;">
         <div class="offcanvas-header">
             <a href="{{url('/')}}" class="logo">
@@ -69,14 +94,40 @@
                 <li><a href="{{route('shop')}}">Shop</a></li>
                 <li><a href="{{route('about')}}">About</a></li>
                 <li><a href="{{route('contact')}}">Contact</a></li>
-                <li><a href="{{route('login')}}">Login</a></li>
+                @auth
+                    <li class="dropdown">
+                        <a href="" class="dropdown-toggle">
+                            Hello {{ auth()->user()->name }} <span class="dropdown-arrow">▼</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="terms.html">Profile</a></li>
+                            <li><a href="privacy.html">Setting</a></li>
+
+                            <li>
+                                <a href="{{route('logout')}}"
+                                    onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
+                                    class="block px-4 py-2 hover:bg-gray-200">
+                                    Logout
+                                </a>
+
+                                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="hidden">
+                                    @csrf
+                                </form>
+                            </li>
+
+                        </ul>
+                    </li>
+                @else
+                    <!-- When NOT logged in -->
+                    <li><a href="{{ route('login') }}">Login</a></li>
+                @endauth
                 <li class="cart-icon" onclick="window.location.href='{{route('cart')}}'">
                     <i class="ri-shopping-cart-2-fill"></i>
                     <span class="cart-count" id="cartCount">0</span>
                 </li>
             </ul>
         </div>
-    </div>
+    </div> --}}
     <!-- Hero Section -->
     <section class="hero">
         <div class="hero-content">
@@ -236,8 +287,8 @@
                     <li><a href="{{route('shop')}}">Shop</a></li>
                     <li><a href="{{route('about')}}">About Us</a></li>
                     <li><a href="{{route('contact')}}">Contact</a></li>
-                    <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="{{route('policy')}}">Privacy Policy</a></li>
+                    <li><a href="{{route('terms')}}">Terms & Conditions</a></li>
                 </ul>
             </div>
             <div class="footer-section">
@@ -267,6 +318,7 @@
     <!-- Scroll to Top -->
     <div class="scroll-top" id="scrollTop" onclick="scrollToTop()">↑</div>
 
+    <script src="{{asset('AfriExpress/js/dropdown.js')}}"></script>
     <script>
         // Products Data
         const products = [

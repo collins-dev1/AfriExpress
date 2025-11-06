@@ -33,8 +33,7 @@
             <a href="{{url('/')}}" class="logo">
                 <img src="{{asset('AfriExpress/img/afrilogo.png')}}" alt="">
             </a>
-            <button class="mobile-menu-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample"
-                aria-controls="offcanvasExample">
+            <button class="mobile-menu-btn" onclick="toggleMenu()">
                 ☰
             </button>
             <ul class="nav-links" id="navLinks">
@@ -42,7 +41,33 @@
                 <li><a href="{{route('shop')}}">Shop</a></li>
                 <li><a href="{{route('about')}}">About</a></li>
                 <li><a href="{{route('contact')}}">Contact</a></li>
-                <li><a href="{{route('login')}}">Login</a></li>
+                @auth
+                    <li class="dropdown">
+                        <a href="" class="dropdown-toggle">
+                            Hello {{ auth()->user()->name }} <span class="dropdown-arrow">▼</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="terms.html">Profile</a></li>
+                            <li><a href="privacy.html">Setting</a></li>
+
+                            <li>
+                                <a href="{{route('logout')}}"
+                                    onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
+                                    class="block px-4 py-2 hover:bg-gray-200">
+                                    Logout
+                                </a>
+
+                                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="hidden">
+                                    @csrf
+                                </form>
+                            </li>
+
+                        </ul>
+                    </li>
+                @else
+                    <!-- When NOT logged in -->
+                    <li><a href="{{ route('login') }}">Login</a></li>
+                @endauth
                 <li class="cart-icon" onclick="window.location.href='{{route('cart')}}'">
                     <i class="ri-shopping-cart-2-fill"></i>
                     <span class="cart-count" id="cartCount">0</span>
@@ -513,5 +538,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
         crossorigin="anonymous"></script>
+
+        <script src="{{asset('AfriExpress/js/dropdown.js')}}"></script>
 </body>
 </html>
